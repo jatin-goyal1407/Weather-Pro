@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Pro - Advanced Weather App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="container">
+                <div class="header-content">
+                    <h1 class="app-title">
+                        <span class="weather-icon">🌤️</span>
+                        Weather Pro
+                    </h1>
+                    <div class="header-actions">
+                        <button id="temp-toggle" class="btn btn--sm btn--outline temp-toggle-btn" title="Toggle temperature unit">
+                            °C
+                        </button>
+                        <button id="refresh-btn" class="btn btn--sm btn--outline refresh-btn" title="Refresh weather data">
+                            🔄
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Search Bar -->
+        <section class="search-section">
+            <div class="container">
+                <div class="search-container">
+                    <div class="search-wrapper">
+                        <input 
+                            type="text" 
+                            id="search-input" 
+                            class="search-input" 
+                            placeholder="Search for a city (e.g., New York, London, Tokyo)..."
+                            autocomplete="off"
+                        >
+                        <button id="search-btn" class="search-btn" type="button" title="Search">
+                            🔍
+                        </button>
+                        <button id="location-btn" class="location-btn" type="button" title="Use current location">
+                            📍
+                        </button>
+                    </div>
+                    <div id="search-suggestions" class="search-suggestions hidden"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="container">
+                <!-- Loading State -->
+                <div id="loading" class="loading-state">
+                    <div class="loader"></div>
+                    <p>Loading weather data...</p>
+                </div>
+
+                <!-- Error State -->
+                <div id="error-state" class="error-state hidden">
+                    <div class="error-icon">⚠️</div>
+                    <h3>Weather data unavailable</h3>
+                    <p id="error-message">Unable to fetch weather information.</p>
+                    <button id="retry-btn" class="btn btn--primary">Try Again</button>
+                </div>
+
+                <!-- Weather Content -->
+                <div id="weather-content" class="weather-content hidden">
+                    <!-- Current Weather -->
+                    <section class="current-weather">
+                        <div class="weather-card current-weather-card">
+                            <div class="current-weather-main">
+                                <div class="location-info">
+                                    <h2 id="current-location" class="location-name">Loading...</h2>
+                                    <p id="current-date" class="current-date"></p>
+                                </div>
+                                <div class="temperature-display">
+                                    <span id="current-temp" class="current-temp">--°</span>
+                                    <div class="weather-icon-large">
+                                        <span id="current-weather-icon">🌤️</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="weather-description">
+                                <p id="current-description" class="description">Loading weather...</p>
+                                <p class="feels-like">Feels like <span id="feels-like-temp">--°</span></p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Weather Details -->
+                    <section class="weather-details">
+                        <div class="details-grid">
+                            <div class="weather-card detail-card">
+                                <div class="detail-icon">💧</div>
+                                <div class="detail-content">
+                                    <span class="detail-label">Humidity</span>
+                                    <span id="humidity" class="detail-value">--%</span>
+                                </div>
+                            </div>
+                            <div class="weather-card detail-card">
+                                <div class="detail-icon">💨</div>
+                                <div class="detail-content">
+                                    <span class="detail-label">Wind Speed</span>
+                                    <span id="wind-speed" class="detail-value">-- km/h</span>
+                                </div>
+                            </div>
+                            <div class="weather-card detail-card">
+                                <div class="detail-icon">👁️</div>
+                                <div class="detail-content">
+                                    <span class="detail-label">Visibility</span>
+                                    <span id="visibility" class="detail-value">-- km</span>
+                                </div>
+                            </div>
+                            <div class="weather-card detail-card">
+                                <div class="detail-icon">🌡️</div>
+                                <div class="detail-content">
+                                    <span class="detail-label">Pressure</span>
+                                    <span id="pressure" class="detail-value">-- hPa</span>
+                                </div>
+                            </div>
+                            <div class="weather-card detail-card">
+                                <div class="detail-icon">🌅</div>
+                                <div class="detail-content">
+                                    <span class="detail-label">Sunrise</span>
+                                    <span id="sunrise" class="detail-value">--:--</span>
+                                </div>
+                            </div>
+                            <div class="weather-card detail-card">
+                                <div class="detail-icon">🌇</div>
+                                <div class="detail-content">
+                                    <span class="detail-label">Sunset</span>
+                                    <span id="sunset" class="detail-value">--:--</span>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Hourly Forecast -->
+                    <section class="hourly-forecast">
+                        <h3 class="section-title">24-Hour Forecast</h3>
+                        <div class="weather-card">
+                            <div id="hourly-forecast-container" class="hourly-scroll">
+                                <!-- Hourly items will be populated by JavaScript -->
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Daily Forecast -->
+                    <section class="daily-forecast">
+                        <h3 class="section-title">7-Day Forecast</h3>
+                        <div class="weather-card">
+                            <div id="daily-forecast-container" class="daily-list">
+                                <!-- Daily items will be populated by JavaScript -->
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="container">
+                <p>Weather data provided by <a href="https://open-meteo.com" target="_blank">Open-Meteo</a></p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
